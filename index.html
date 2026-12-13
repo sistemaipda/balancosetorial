@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="pt-br"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Ficha Mensal - IPDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7fb;color:#334155}
+#login{display:flex;justify-content:center;align-items:center;min-height:100vh;background:url('fundo-login.jpg') center center/cover no-repeat #174a78;position:relative;overflow:hidden;isolation:isolate}
+#login::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);animation:fundoIn .9s ease-out both}
+@keyframes fundoIn{from{opacity:0}to{opacity:1}}
+@keyframes cardCair{0%{opacity:0;transform:translate3d(0,-115vh,0) rotate(-3deg) scale(.92);filter:blur(5px)}58%{opacity:1;transform:translate3d(0,24px,0) rotate(1deg) scale(1.015);filter:blur(0)}73%{transform:translate3d(0,-12px,0) rotate(-.5deg)}86%{transform:translate3d(0,5px,0)}100%{opacity:1;transform:none;filter:blur(0)}}
+.login-container{position:relative;z-index:2;width:90%;max-width:420px;padding:35px 30px;background:rgba(255,255,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:24px;box-shadow:0 15px 40px rgba(0,0,0,.35);text-align:center;animation:cardCair 1.15s cubic-bezier(.2,.8,.25,1) both}
+.logo-login{width:120px;height:120px;object-fit:contain;margin-bottom:15px}
+.login-container h2{margin:0 0 30px;color:#fff;font-size:32px;font-weight:700}
+.login-subtitulo{margin:8px 0 30px;color:rgba(255,255,255,.9);font-size:15px}
+.input-login{position:relative;margin-bottom:18px}
+.input-login img{position:absolute;left:-5px;top:50%;transform:translateY(-50%);width:58px;height:58px;object-fit:contain;z-index:2}
+.input-login input{width:100%;height:58px;padding:0 15px 0 65px;border:none;border-radius:12px;background:#fff;font-size:22px;letter-spacing:8px;text-align:center;color:#333}
+.input-login input::placeholder{letter-spacing:0;font-size:16px;color:#777}
+.input-login input:focus{outline:none;box-shadow:0 0 0 3px rgba(13,71,161,.2)}
+.login-container button{width:100%;height:58px;border:none;border-radius:12px;background:#0d47a1;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;transition:.3s}
+.login-container button:hover{background:#1565c0}
+#erro{margin-top:15px;color:#ffb3b3;font-weight:bold;min-height:20px}
+.login-versao{margin-top:18px;color:rgba(255,255,255,.85);font-size:12px}
+@media(prefers-reduced-motion:reduce){#login::before,.login-container{animation:none!important}}
+.topo{margin:8px;background:#fff;padding:6px 14px;display:flex;align-items:center;gap:15px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.topo img{height:40px;width:auto}.topo h2{font-size:16px;color:#0d47a1;margin:10px 0}
+.data-chip{margin-left:auto;color:#0d47a1;font-weight:bold;font-size:13px;text-transform:capitalize;white-space:nowrap}
+.pagina{max-width:900px;margin:0 auto;padding:12px 12px 40px}
+.lista{display:grid;gap:12px}
+.resumo,.q{background:#fff;padding:18px 20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.08);margin-bottom:12px;font-size:14px;line-height:1.6}
+.lista .q{margin-bottom:0}.q{border:1px solid transparent;transition:.2s}.q.err{border-color:#c62828;background:#fff8f8}
+.nomeigreja{font-size:18px;font-weight:bold;color:#0d47a1}
+.q h3{margin:0 0 6px;font-size:12px;font-weight:bold;color:#555;text-transform:uppercase}.q h3 i{color:#c62828;font-style:normal}
+.q .desc,.dica{font-size:12px;color:#6b7785;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer;font-size:14px}
+.opt input{width:17px;height:17px;margin-top:3px;padding:0;accent-color:#0d47a1}
+.opt small{display:block;color:#6b7785;font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.campo{padding:11px;border:1px solid #d7dce5;border-radius:8px;width:100%;font-size:14px;transition:.2s;margin-top:4px}
+.campo:focus{outline:none;border-color:#1565c0;box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+.campo[readonly]{background:#e9ecef;color:#555;cursor:not-allowed}.hide{display:none}
+.msgerr{color:#c62828;font-size:12px;font-weight:bold;margin-top:6px;display:none}.q.err .msgerr{display:block}
+.secao{background:#2d6f9f;color:#fff;font-weight:bold;font-size:13px;letter-spacing:.5px;padding:11px 16px;border-radius:10px;margin-top:8px}
+.acoes{display:flex;gap:12px;margin-top:16px}.enviar{flex:2}.sair,.cancelar,.editar{flex:1}.cancelar{background:#64748b}.editar{background:#1565c0}
+.hist summary{cursor:pointer;font-size:14px}.hist table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.hist td{border-bottom:1px solid #e7edf4;padding:6px 4px;overflow-wrap:anywhere}.hist td:first-child{color:#555;font-weight:600;width:45%}
+.tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:12px;background:#e9eef5;color:#475569;font-size:11px;font-weight:bold}.tag.ed{background:#d4edda;color:#155724}.grupo{margin-top:4px}
+.btn{border:none;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:15px;cursor:pointer;color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.enviar{background:#2e7d32}.sair{background:#c62828}.enviar:disabled{opacity:.6;cursor:wait}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#334155;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.22s;z-index:200;font-weight:600;font-size:13px;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.success{background:#2e7d32}.toast.error{background:#c62828}
+@media(max-width:600px){.topo{flex-wrap:wrap}.data-chip{font-size:12px}.login-container{padding:30px 22px}.login-container h2{font-size:28px}.acoes{flex-direction:column}}
+/* Identidade visual clássica inspirada no Windows 7, alinhada ao administrativo */
+body{background:linear-gradient(#eaf2f9,#dce8f3 55%,#e8eef4);color:#24384a;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.topo{margin:8px 8px 0;padding:8px 13px;border:1px solid #9aafc2;border-radius:4px;background:linear-gradient(180deg,#fff 0%,#f3f7fb 48%,#dce8f2 100%);box-shadow:inset 0 1px #fff,0 2px 5px #526b8128}
+.topo h2{color:#174a78;font-size:15px;letter-spacing:.2px}.topo img{height:38px}
+.pagina{max-width:1120px;padding:12px 14px 42px}
+.resumo,.q{border:1px solid #b8c9d8;border-radius:4px;background:linear-gradient(#fff,#f7fafd);box-shadow:inset 0 1px #fff,0 1px 3px #42617a18}
+.resumo{padding:13px 16px}.q{padding:14px 16px}.q h3{color:#294e6c}
+.nomeigreja{color:#174a78}.secao{border:1px solid #174a78;border-radius:3px;background:linear-gradient(180deg,#4d88b5,#1e5685);box-shadow:inset 0 1px #ffffff55;font-size:12px}
+.campo{border:1px solid #9eafbd;border-radius:2px;background:#fff;box-shadow:inset 1px 1px 2px #0000000b}.campo:focus{border-color:#4b9bd5;box-shadow:0 0 3px #4b9bd588}
+.btn,.btn:hover{border:1px solid #9aa8b5;border-radius:3px;color:#24384a;background:linear-gradient(#fff 0%,#f1f3f5 48%,#e1e6eb 100%);box-shadow:inset 0 1px #fff,0 1px 2px #0002;text-shadow:0 1px #fff;transform:none}
+.btn:hover{background:linear-gradient(#fff,#dceaf7);border-color:#5b9dd9}.enviar{background:linear-gradient(#e4f4df,#b8d9ad)!important;border-color:#8eae83!important;color:#244b20!important}.sair{background:linear-gradient(#fff,#f2dddd)!important;border-color:#c9a1a1!important;color:#7d2525!important}.editar{background:linear-gradient(#fff,#dceaf7)!important;color:#174a78!important}
+.acoes{align-items:center}.data-chip{color:#174a78}
+.meses-painel{margin:0 0 13px;padding:9px 10px 0;border:1px solid #9eafbd;border-radius:4px;background:linear-gradient(#fdfefe,#e5edf4);box-shadow:inset 0 1px #fff}
+.meses-titulo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px 8px;color:#294e6c;font-size:12px;font-weight:700}
+.meses-abas{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;align-items:flex-end;padding:0 2px}
+.mes-aba{position:relative;flex:0 0 auto;min-width:72px;padding:8px 11px 7px;border:1px solid #aab9c6;border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(#f8fbfd,#dce6ee);color:#36536b;font:600 12px "Segoe UI",Tahoma,Arial;cursor:pointer;white-space:nowrap}
+.mes-aba:hover{background:linear-gradient(#fff,#eaf4fc);border-color:#75a9d0}.mes-aba.ativa{z-index:1;padding-top:10px;background:linear-gradient(#fff,#f8fbfd);border-color:#7f9db9;color:#174a78;box-shadow:inset 0 2px #fff}
+.mes-aba:disabled{opacity:.45;cursor:not-allowed}.mes-aba small{display:block;margin-top:2px;font-size:10px;font-weight:500;color:#65798a}
+.mes-aba .ponto{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#c58a25;vertical-align:1px}.mes-aba.enviada .ponto{background:#39844a}.mes-aba.futura .ponto{background:#aab4bd}
+.topo-acoes-ficha{margin-left:auto;display:flex;align-items:center;gap:7px}.topo-ficha-btn{padding:7px 10px;border:1px solid #9aa8b5;border-radius:3px;background:linear-gradient(#fff,#e1e6eb);color:#24384a;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.topo-ficha-btn:hover{background:linear-gradient(#fff,#dceaf7);border-color:#5b9dd9}.topo-ficha-btn .sino{font-size:15px}
+.notif-modal{display:none;position:fixed;z-index:9999;top:78px;right:18px;width:390px;max-width:calc(100vw - 24px);max-height:75vh;overflow:auto;padding:0;border:1px solid #8298aa;background:#f4f7fa;box-shadow:0 10px 32px #102c4670;color:#263b4d}
+.notif-topo{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:linear-gradient(#4d88b5,#174a78);color:#fff;font-weight:700;font-size:13px}.notif-topo button{padding:2px 8px;border:1px solid #d5e3ee;border-radius:2px;background:linear-gradient(#fff,#dce6ee);color:#24384a;cursor:pointer}
+.notif-corpo{padding:12px}.notif-item{padding:10px;margin:0 0 8px;border:1px solid #c3d0db;background:linear-gradient(#fff,#f4f8fb);font-size:12px;line-height:1.5}.notif-item strong{color:#174a78}.status-pill{display:inline-block;padding:2px 7px;border:1px solid #c5d1dc;border-radius:2px;background:#edf2f6;color:#455d70;font-size:10px;font-weight:700}
+.visao-arquivo{padding:15px;border:1px solid #b8c9d8;background:#fff;box-shadow:inset 0 1px #fff}.visao-arquivo h3{margin:0 0 8px;color:#174a78}.visao-arquivo table{width:100%;border-collapse:collapse;font-size:13px}.visao-arquivo td{padding:7px;border:1px solid #d2dce5;text-align:left}.visao-arquivo td:first-child{width:42%;font-weight:700;color:#405b70;background:#edf3f8}
+@media(max-width:650px){.topo{gap:8px}.topo h2{font-size:12px}.topo-acoes-ficha{width:100%;justify-content:flex-end}.mes-aba{min-width:66px;padding:7px 8px}.meses-titulo{font-size:11px}.notif-modal{top:12px;right:12px}}
+</style></head><body>
+<div id="login"><div class="login-container">
+<img src="logo-login.png" class="logo-login" alt="IPDA">
+<h2>FICHA MENSAL</h2>
+<div class="input-login"><img src="senha.png" alt=""><input id="token" inputmode="numeric" maxlength="6" placeholder="Token" autocomplete="off"></div>
+<button onclick="entrar()">Entrar</button><div id="erro"></div>
+<div class="login-versao">Sistema Administrativo IPDA • Setorial Contagem Centro</div></div></div>
+<div id="conteudo" style="display:none">
+<div class="topo"><img src="logo-login.png" alt="IPDA"><h2>FICHA MENSAL • SETORIAL CONTAGEM CENTRO</h2><div class="topo-acoes-ficha"><button class="topo-ficha-btn" type="button" onclick="abrirNotificacoes()"><span class="sino">🔔</span> Notificações</button><div class="data-chip" id="data"></div></div></div>
+<div class="pagina"><div class="meses-painel"><div class="meses-titulo"><span>COMPETÊNCIA MENSAL</span><span id="resumoMeses">Selecione um mês</span></div><div class="meses-abas" id="abasMeses"></div></div><div class="resumo" id="info"></div><div class="lista" id="perguntas"></div>
+<div class="acoes" id="acoes"><button class="btn enviar" id="btnEnviar" onclick="enviar()">Enviar</button><button class="btn cancelar" id="btnCancelar" style="display:none" onclick="respondida()">Cancelar</button><button class="btn sair" onclick="sair()">Sair</button></div><div id="historico"></div></div></div>
+<div id="toast" class="toast"></div><section class="notif-modal" id="centralNotificacoes" role="dialog" aria-modal="true" aria-label="Central de notificações"><div class="notif-topo"><span>🔔 Central de notificações</span><button type="button" onclick="fecharNotificacoes()">Fechar ✕</button></div><div class="notif-corpo" id="notificacoesConteudo"></div></section>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyC5Ylv9RyBfZ3BN5IgDWGqrldQR9yIbFRA",authDomain:"ipda-setorial-contagem.firebaseapp.com",databaseURL:"https://ipda-setorial-contagem-default-rtdb.firebaseio.com",projectId:"ipda-setorial-contagem",appId:"1:815344482867:web:221f5624f89c1e25468146"});
+const db=firebase.database(),$=id=>document.getElementById(id);
+const CAMPOS=[
+{k:'nome',l:'Nome da IPDA',r:1},{k:'pastor',l:'Pastor (dirigente)',r:1},{k:'telPastor',l:'Telefone do Pastor',m:'tel'},
+{k:'cep',l:'CEP',m:'cep'},{k:'bairro',l:'Bairro',auto:1},{k:'endereco',l:'Endereço Completo',auto:1},
+{k:'numero',l:'Número'},{k:'porte',l:'Porte da Igreja',opc:['Local','Regional','Central'],r:1},{k:'codigo',l:'Código da Igreja',r:1},
+{k:'qtdMembros',l:'Quantidade de Membros',m:'num',r:1},{k:'qtdJovens',l:'Quantidade de Jovens',m:'num',r:1},
+{k:'metragem',l:'Metragem da Igreja'},{k:'departamentos',l:'Departamentos da Igreja',multi:['Pequeno Galileu','Mulheres de Fé','PEMU']},
+{k:'dirigenteData',l:'Data que o Dirigente Assumiu',t:'date'},{k:'financeiraNome',l:'Nome Completo da Financeira'},
+{k:'financeiraTel',l:'Telefone da Financeira',m:'tel'},{k:'financeiraData',l:'Data que a Financeira Assumiu',t:'date'},
+{k:'emailPastor',l:'Email do Pastor',t:'email'},{k:'emailFinanceira',l:'Email da Financeira',t:'email'},{k:'distancia',l:'Distância Casa x Igreja'}];
+const FIN=[{k:'entradas',l:'Entradas do mês (R$)'},{k:'saidas',l:'Saídas do mês (R$)'},{k:'saldo',l:'Saldo (R$)'}];
+let TOKEN='',BASE={},ENV={},MES='',OFF=0,ANT=0,RADIO={},manual=false,toastT,fichaRef=null,fichaListener=null;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m,t=''){const e=$('toast');e.textContent=m;e.className='toast show '+t;clearTimeout(toastT);toastT=setTimeout(()=>e.className='toast',3200)}
+function mesAtual(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+OFF)).map(x=>[x.type,x.value]));return p.year+'-'+p.month}
+const mesLabel=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+const num=v=>{let s=String(v??'').replace(/[^\d.,-]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/\.\d{3}$/.test(s)||(s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');return parseFloat(s)};
+const brl=v=>isNaN(num(v))?'':num(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dataBR=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v.split('-').reverse().join('/'):(v||'');
+function mascara(m,v){const d=v.replace(/\D/g,'');if(m==='num')return d;if(m==='cep')return d.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');
+ const x=d.slice(0,11);return x.length>10?x.replace(/(\d\d)(\d{5})(\d{4})/,'($1) $2-$3'):x.length>6?x.replace(/(\d\d)(\d{4})(\d*)/,'($1) $2-$3'):x.length>2?x.replace(/(\d\d)(\d*)/,'($1) $2'):x}
+async function entrar(auto){
+ const t=(auto||$('token').value).replace(/\D/g,'');if(!/^\d{6}$/.test(t)){$('erro').textContent='Digite os 6 dígitos.';return}
+ $('erro').textContent='Verificando...';
+ try{try{OFF=(await db.ref('.info/serverTimeOffset').once('value')).val()||0}catch(e){}
+  const no=(await db.ref('fichaAcesso/'+t).once('value')).val();
+  if(!no||!no.igrejaKey){$('erro').textContent='Token inválido.';sessionStorage.removeItem('fichaToken');return}
+  TOKEN=t;sessionStorage.setItem('fichaToken',t);$('erro').textContent='';$('login').style.display='none';$('conteudo').style.display='block';iniciar(no)
+ }catch(e){console.error(e);$('erro').textContent='Não foi possível conectar. Tente novamente.'}}
+function sair(){if(fichaRef&&fichaListener)fichaRef.off('value',fichaListener);fichaRef=null;fichaListener=null;sessionStorage.removeItem('fichaToken');TOKEN='';$('token').value='';$('erro').textContent='';$('conteudo').style.display='none';$('login').style.display='flex';$('perguntas').innerHTML='';$('historico').innerHTML=''}
+function aplicarDadosAcesso(no){
+ if(!no)return;
+ ENV=no.envios||{};
+ const ms=Object.keys(ENV).sort();
+ // O perfil vem do Administrativo e deve prevalecer sobre dados antigos de fichas enviadas.
+ BASE={...(ENV[ms[ms.length-1]]?.dados||{}),...(no.perfil||{})};
+ const prev=ms.filter(m=>m<MES).pop();
+ ANT=prev?(num(ENV[prev].dados?.saldo)||0):(ENV[MES]?0:(num(BASE.saldo)||0));
+}
+function observarSincronizacao(){
+ if(fichaRef&&fichaListener)fichaRef.off('value',fichaListener);
+ fichaRef=db.ref('fichaAcesso/'+TOKEN);
+ fichaListener=s=>{
+  const no=s.val();if(!no)return;
+  aplicarDadosAcesso(no);desenharAbasMeses();
+  // Atualiza a tela quando ela está apenas em consulta. Se houver formulário aberto,
+  // preserva o que a pessoa já digitou e usa os dados novos como base para próximos envios.
+  const editando=$('perguntas').querySelector('input,select,textarea');
+  if(!editando){
+   if(MES===mesAtual()){ENV[MES]?respondida():montar(Object.keys(ENV).length===0)}
+   else visualizarMes(MES);
+  }
+ };
+ fichaRef.on('value',fichaListener,e=>console.error('Falha ao sincronizar dados da igreja:',e));
+}
+function iniciar(no){
+ MES=mesAtual();aplicarDadosAcesso(no);observarSincronizacao();
+ $('data').textContent=mesLabel(MES);desenharAbasMeses();ENV[MES]?respondida():montar(Object.keys(ENV).length===0);historico()}
+function desenharAbasMeses(){
+ const atual=mesAtual(),ano=Number(atual.slice(0,4)),meses=new Set();
+ for(let i=1;i<=12;i++)meses.add(ano+'-'+String(i).padStart(2,'0'));
+ Object.keys(ENV).forEach(m=>meses.add(m));
+ const ordem=[...meses].sort(),nomes=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ $('abasMeses').innerHTML=ordem.map(m=>{const enviado=!!ENV[m],futuro=m>atual,ativo=m===MES;const n=Number(m.slice(5))-1;const status=futuro?'Futuro':enviado?'Enviada':m===atual?'Pendente':'Sem envio';return `<button type="button" class="mes-aba ${ativo?'ativa':''} ${enviado?'enviada':''} ${futuro?'futura':''}" ${futuro?'disabled':''} onclick="selecionarMes('${m}')"><span class="ponto"></span>${nomes[n]||m}<small>${status}</small></button>`}).join('');
+ $('resumoMeses').textContent=`${Object.keys(ENV).length} ficha(s) enviada(s)`;
+}
+function selecionarMes(m){
+ const atual=mesAtual();if(m>atual)return;MES=m;desenharAbasMeses();$('data').textContent=mesLabel(m);
+ if(m===atual){const ms=Object.keys(ENV).sort();const prev=ms.filter(x=>x<m).pop();ANT=prev?(num(ENV[prev].dados?.saldo)||0):(num(BASE.saldo)||0);ENV[m]?respondida():montar(ms.length===0);return}
+ visualizarMes(m);
+}
+function visualizarMes(m){
+ const e=ENV[m];$('acoes').style.display='none';
+ if(!e){$('info').innerHTML=`<div class="nomeigreja">${esc(BASE.nome||'')}</div>Código: <strong>${esc(BASE.codigo||'—')}</strong> &nbsp;|&nbsp; Ficha de <strong>${mesLabel(m)}</strong>`;$('perguntas').innerHTML=`<div class="visao-arquivo"><h3>Ficha não enviada</h3><p>Não há uma resposta registrada para ${mesLabel(m)}. Meses anteriores ficam disponíveis somente para consulta.</p><button class="btn sair" onclick="selecionarMes(mesAtual())">Voltar ao mês atual</button></div>`;return}
+ const d=e.dados||{},L=CAMPOS.map(c=>[c.l,c.t==='date'?dataBR(d[c.k]):d[c.k]]).concat(FIN.map(c=>[c.l,'R$ '+(brl(d[c.k])||'0,00')]));
+ $('info').innerHTML=`<div class="nomeigreja">${esc(BASE.nome||d.nome||'')}</div>Código: <strong>${esc(BASE.codigo||d.codigo||'—')}</strong> &nbsp;|&nbsp; Ficha de <strong>${mesLabel(m)}</strong> <span class="status-pill">ENVIADA</span><br><small>Enviada em ${new Date(e.enviadoEm).toLocaleString('pt-BR')}</small>`;
+ $('perguntas').innerHTML=`<div class="visao-arquivo"><h3>Consulta da ficha mensal</h3><p>Esta competência está arquivada e não pode mais ser editada.</p><table>${L.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table><p><button class="btn editar" onclick="selecionarMes(mesAtual())">Voltar ao mês atual</button></p></div>`;
+}
+function abrirNotificacoes(){
+ const atual=mesAtual(),enviada=!!ENV[atual],total=Object.keys(ENV).length;
+ const itens=[`<div class="notif-item"><strong>Ficha de ${mesLabel(atual)}</strong><br>${enviada?'Sua ficha deste mês já foi enviada.':'Sua ficha deste mês ainda precisa ser preenchida e enviada.'} <span class="status-pill">${enviada?'CONCLUÍDA':'PENDENTE'}</span></div>`,`<div class="notif-item"><strong>Histórico de envios</strong><br>${total} ficha(s) registrada(s) no sistema.</div>`,`<div class="notif-item"><strong>Orientação</strong><br>Use as abas dos meses para consultar as fichas anteriores. A competência atual pode ser preenchida ou editada até o fim do mês.</div>`];
+ $('notificacoesConteudo').innerHTML=itens.join('');$('centralNotificacoes').style.display='block';
+}
+function fecharNotificacoes(){$('centralNotificacoes').style.display='none'}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharNotificacoes()});
+function montar(primeira,edicao){
+ const e=ENV[MES];$('acoes').style.display='flex';$('btnCancelar').style.display=edicao?'block':'none';
+ $('info').innerHTML=`<div class="nomeigreja">${esc(BASE.nome||'')}</div>Código: <strong>${esc(BASE.codigo||'—')}</strong> &nbsp;|&nbsp; Ficha de <strong>${mesLabel(MES)}</strong><br>`+
+  (e?'<span style="color:#b26a00">Editando a resposta financeira deste mês.</span>':'<span style="color:#b26a00">Preencha os dados financeiros da competência.</span>')+
+  '<br><small>Os dados cadastrais da igreja são gerenciados exclusivamente pelo Administrativo.</small>'+
+  (primeira?'<br><small>Confira os dados cadastrais abaixo. Para corrigir alguma informação, solicite a alteração no painel Administrativo.</small>':'');
+ let h='<div class="secao">DADOS CADASTRAIS • SOMENTE CONSULTA</div><div class="q"><div class="desc">Estas informações não podem ser alteradas nesta ficha.</div><table>';
+ CAMPOS.forEach(c=>{const v=BASE[c.k]??'';h+=`<tr><td><strong>${esc(c.l)}</strong></td><td>${esc(c.t==='date'?dataBR(v):v||'—')}</td></tr>`});
+ h+='</table></div><div class="secao">FINANCEIRO DO MÊS</div>';
+ FIN.forEach(c=>{const v=e?.dados?.[c.k];h+=`<div class="q" id="q_${c.k}"><h3>${c.l} <i>*</i></h3><input class="campo" id="in_${c.k}" data-k="${c.k}" inputmode="decimal" placeholder="0,00" value="${v!=null?brl(v):''}">`+(c.k==='saldo'?`<div class="dica">Sugestão automática: saldo anterior (R$ ${brl(ANT)||'0,00'}) + entradas − saídas. Você pode ajustar.</div>`:'')+'<div class="msgerr">Informe um valor válido.</div></div>'});
+ $('perguntas').innerHTML=h;manual=false;
+ document.querySelectorAll('#perguntas input[data-k]').forEach(i=>{i.addEventListener('input',()=>{i.closest('.q').classList.remove('err');if(i.dataset.k==='saldo')manual=true;if(i.dataset.k==='entradas'||i.dataset.k==='saidas')sugerir()});if(i.dataset.k!=='saldo')i.addEventListener('blur',()=>{if(i.value.trim()&&!isNaN(num(i.value)))i.value=brl(i.value)})});
+ window.scrollTo({top:0,behavior:'smooth'})}
+function respondida(){
+ const e=ENV[MES];$('acoes').style.display='none';
+ $('info').innerHTML=`<div class="nomeigreja">${esc(BASE.nome||'')}</div>Código: <strong>${esc(BASE.codigo||'—')}</strong> &nbsp;|&nbsp; Ficha de <strong>${mesLabel(MES)}</strong>`;
+ $('perguntas').innerHTML=`<div class="q"><div class="nomeigreja" style="color:#2e7d32">✓ Você já respondeu</div><p>A ficha de <strong>${mesLabel(MES)}</strong> foi enviada em ${new Date(e.enviadoEm).toLocaleString('pt-BR')}.</p><div class="dica">Você pode editar sua resposta até o fim do mês. Quando o mês virar, a ficha do próximo mês será liberada e esta ficará somente para consulta.</div><div style="display:flex;gap:12px;margin-top:14px"><button class="btn editar" onclick="editar()">Editar resposta</button><button class="btn sair" onclick="sair()">Sair</button></div></div>`;
+ window.scrollTo({top:0,behavior:'smooth'})}
+function editar(){if(MES!==mesAtual()){toast('Somente a ficha do mês atual pode ser editada.');return selecionarMes(mesAtual())}if(mesAtual()!==MES){toast('O mês terminou. Carregando a ficha do novo mês...');return recarregar()}montar(false,true)}
+async function recarregar(){try{iniciar((await db.ref('fichaAcesso/'+TOKEN).once('value')).val())}catch(e){console.error(e)}}
+function historico(){$('historico').innerHTML=''}
+setInterval(()=>{if(TOKEN&&mesAtual()!==MES)recarregar()},60000);
+document.addEventListener('visibilitychange',()=>{if(TOKEN&&!document.hidden&&mesAtual()!==MES)recarregar()});
+function sugerir(){if(manual)return;const a=num($('in_entradas').value),s=num($('in_saidas').value);if(isNaN(a)&&isNaN(s)){$('in_saldo').value='';return}$('in_saldo').value=brl(ANT+(a||0)-(s||0))}
+async function cep(d){try{const r=await (await fetch('https://viacep.com.br/ws/'+d+'/json/')).json();if(r.erro)throw 0;
+ $('auto_bairro').value=r.bairro||'';$('auto_endereco').value=(r.logradouro||'')+', '+(r.localidade||'')}catch(e){toast('CEP não encontrado.','error')}}
+function coletar(){
+ // Dados cadastrais são sempre herdados do perfil atualizado pelo Administrativo.
+ const d={...BASE};let bad=null;
+ const marca=k=>{$('q_'+k).classList.add('err');bad=bad||$('q_'+k)};
+ FIN.forEach(c=>{const n=num($('in_'+c.k).value);if(isNaN(n))marca(c.k);d[c.k]=isNaN(n)?0:Math.round(n*100)/100});
+ if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return null}return d}
+async function enviar(){
+ if(mesAtual()!==MES){toast('O mês terminou. Carregando a ficha do novo mês...');return recarregar()}
+ const d=coletar();if(!d){toast('Revise os campos destacados.','error');return}
+ if(!confirm('Enviar a ficha de '+mesLabel(MES)+'?'))return;
+ const b=$('btnEnviar');b.disabled=true;b.textContent='Enviando...';
+ try{await db.ref('fichaAcesso/'+TOKEN+'/envios/'+MES).set({mes:MES,enviadoEm:firebase.database.ServerValue.TIMESTAMP,dados:d});
+  ENV[MES]={mes:MES,enviadoEm:Date.now(),dados:d};desenharAbasMeses();toast('Ficha enviada com sucesso!','success');respondida();historico()
+ }catch(e){console.error(e);toast('Não foi possível enviar. Verifique a conexão.','error')}
+ b.disabled=false;b.textContent='Enviar'}
+$('token').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)entrar()});
+$('token').addEventListener('keydown',e=>{if(e.key==='Enter')entrar()});
+const salvo=sessionStorage.getItem('fichaToken');if(salvo)entrar(salvo);
+</script></body></html>
